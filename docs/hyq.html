@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>hyq生日快乐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        body {
+            background: linear-gradient(to bottom, #fff5f9, #ffe6f2, #ffd1eb);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        canvas {
+            display: block;
+        }
+        .text-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            perspective: 1500px;
+        }
+        .text {
+            font-family: "Great Vibes", "Playfair Display", cursive;
+            font-size: 150px;
+            color: #fff;
+            opacity: 0;
+            text-shadow: 0 0 20px #fff, 0 0 40px #ff4996, 0 0 70px #d9006c;
+            transform: rotateX(0deg) scale(0.7);
+            animation: textAnim 2s cubic-bezier(0.05, 0.95, 0.05, 1);
+            margin-bottom: 50px;
+            display: none;
+        }
+        @keyframes textAnim {
+            0% {
+                opacity: 0;
+                transform: rotateX(-90deg) scale(0.7);
+            }
+            10% {
+                opacity: 1;
+                transform: rotateX(0deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: rotateX(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: rotateX(90deg) scale(0.7);
+            }
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.95), 0 0 40px rgba(255, 255, 255, 0.7), 0 0 60px rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<canvas id="starCanvas"></canvas>
+<div class="text-container">
+    <div class="text" id="text1">3</div>
+    <div class="text" id="text2">2</div>
+    <div class="text" id="text3">1</div>
+    <div class="text" id="text4">Hi 黄颖琪ღ( ´･ᴗ･` )</div>
+    <div class="text" id="text5">祝你生日快乐！</div>
+    <div class="text" id="text6">开心健康</div>
+    <div class="text" id="text7">愿你满目星河</div>
+    <div class="text" id="text8">走过的路都开满鲜花</div>
+    <div class="text" id="text9">抬头所见都是星辰大海</div>
+    <div class="text" id="text10">平安喜乐   万事胜意</div>
+    <div class="text" id="text11">朱颜长似   岁岁年年</div>
+</div>
+
+<script>
+    const canvas = document.getElementById('starCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // 星空粒子（粉白色系）
+    const stars = [];
+    const starCount = 800;
+    for (let i = 0; i < starCount; i++) {
+        const hue = Math.random() * 20 + 340; // 粉白色系色调
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 5 + 1,
+            speed: Math.random() * 1.2 + 0.4,
+            color: `hsla(${hue}, 100%, 90%, ${Math.random() * 0.6 + 0.4})`
+        });
+    }
+
+    function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let star of stars) {
+            star.y += star.speed;
+            if (star.y > canvas.height) {
+                star.y = 0;
+                star.x = Math.random() * canvas.width;
+                star.size = Math.random() * 5 + 1;
+                star.speed = Math.random() * 1.2 + 0.4;
+                const hue = Math.random() * 20 + 340;
+                star.color = "rgba(255,255,255,0.8)";
+            }
+            ctx.fillStyle = star.color;
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    // 粒子特效
+    function createParticles(x, y) {
+        for (let i = 0; i < 40; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.width = particle.style.height = Math.random() * 12 + 4 + 'px';
+            particle.style.opacity = Math.random() * 1 + 0;
+            document.body.appendChild(particle);
+            const speed = Math.random() * 9 + 4;
+            const angle = Math.random() * Math.PI * 2;
+            const vx = Math.cos(angle) * speed;
+            const vy = Math.sin(angle) * speed;
+            let time = 0;
+            const interval = setInterval(() => {
+                time += 0.1;
+            const posX = x + vx * time;
+            const posY = y + vy * time + 0.5 * 0.7 * time * time; // 模拟重力
+            particle.style.left = posX + 'px';
+            particle.style.top = posY + 'px';
+            particle.style.opacity = 1 - time * 0.15;
+            if (time > 7 || posX < 0 || posX > canvas.width || posY > canvas.height) {
+                clearInterval(interval);
+                particle.remove();
+            }
+        }, 16);
+        }
+    }
+    // 文字切换（2秒切换）
+    const texts = document.querySelectorAll('.text');
+    let textIndex = 0;
+    texts[textIndex].style.display = 'block';
+    texts[textIndex].style.animation = 'textAnim 3s cubic-bezier(0.05, 0.95, 0.05, 1)';
+    const textInterval = setInterval(() => {
+        texts[textIndex].style.display = 'none';
+    textIndex = (textIndex + 1) % texts.length;
+    texts[textIndex].style.display = 'block';
+    texts[textIndex].style.animation = 'textAnim 3s cubic-bezier(0.05, 0.95, 0.05, 1)';
+    createParticles(canvas.width / 2, canvas.height / 2);
+    }, 1000);
+    // 窗口 resize 处理
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    });
+</script>
+</body>
+</html>

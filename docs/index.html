@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐 | 专属入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeff5 0%, #ffd1dc 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ffbad2 2px, transparent 2px);
+            background-size: 30px 30px;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 45px 35px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(255, 118, 177, 0.25);
+            text-align: center;
+            z-index: 10;
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .login-card .title {
+            color: #e83e8c;
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .login-card .subtitle {
+            color: #ff8fab;
+            margin-bottom: 35px;
+            font-size: 17px;
+        }
+
+        #nameInput {
+            width: 100%;
+            padding: 16px 22px;
+            margin-bottom: 22px;
+            border: 2px solid #ffc2e2;
+            border-radius: 50px;
+            font-size: 19px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.7);
+            color: #333;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        #nameInput::placeholder {
+            color: #ffb6d0;
+        }
+
+        #nameInput:focus {
+            border-color: #ff2491;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255, 36, 145, 0.1);
+        }
+
+        #enterBtn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 50px;
+            background: #ffbad2;
+            color: white;
+            font-size: 19px;
+            font-weight: 600;
+            cursor: not-allowed;
+            opacity: 0.6;
+            transition: all 0.35s ease;
+        }
+
+        #enterBtn.active {
+            background: linear-gradient(90deg, #ff2491, #ff69b4);
+            cursor: pointer;
+            opacity: 1;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.45);
+        }
+
+        #enterBtn.active:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.55);
+        }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <h1 class="title">生日快乐</h1>
+    <p class="subtitle">请输入你的名字进入</p>
+    <input type="text" id="nameInput" placeholder="输入姓名...">
+    <button id="enterBtn">进入祝福</button>
+</div>
+
+<script>
+    // --- 配置项 ---
+    const TARGET_NAME = "黄颖琪";
+    const REDIRECT_URL = "/zwx04/hyq.html"; 
+
+    // --- DOM 元素 ---
+    const nameInput = document.getElementById('nameInput');
+    const enterBtn = document.getElementById('enterBtn');
+
+    // --- 输入验证逻辑 ---
+    nameInput.addEventListener('input', function() {
+        const inputName = this.value.trim();
+        if (inputName === TARGET_NAME) {
+            enterBtn.classList.add('active');
+            enterBtn.removeAttribute('disabled');
+        } else {
+            enterBtn.classList.remove('active');
+            enterBtn.setAttribute('disabled', 'true');
+        }
+    });
+
+    // --- 点击事件逻辑 ---
+    enterBtn.addEventListener('click', function() {
+        if (!this.classList.contains('active')) return;
+        const name = document.getElementById('nameInput').value.trim();
+        window.location.href = REDIRECT_URL + "?name=" + encodeURIComponent(name);
+    });
+</script>
+</body>
+</html>
